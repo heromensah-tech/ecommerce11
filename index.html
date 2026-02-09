@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohemaa Styles - Ghana E-commerce</title>
+    <link rel="stylesheet" href="css/premium-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <h1 class="navbar-logo">
+                <i class="fas fa-bag-shopping"></i> Ohemaa Styles
+            </h1>
+            <div class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <i class="fas fa-heart wishlist-icon" onclick="openWishlist()" title="Wishlist">
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </i>
+                <i class="fas fa-shopping-cart cart-icon" onclick="openCheckoutModal()" title="Cart">
+                    <span class="cart-count" id="cartCount">0</span>
+                </i>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#" onclick="openWishlist()">Wishlist</a>
+            <a href="#" onclick="openCheckoutModal()">Cart</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search -->
+    <section class="hero" id="home">
+        <h1>Welcome to Ohemaa Styles</h1>
+        <p>Discover premium fashion and accessories handpicked for you</p>
+        <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+            <a href="#contact" class="btn btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div style="background: white; padding: 2rem 1rem; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <input type="text" id="searchInput" placeholder="Search products..." 
+                   class="form-input"
+                   onkeyup="filterProducts(this.value)">
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Quality Products Delivered to Your Doorstep</h1>
+        <p>Nationwide delivery across Ghana. Pay on delivery available in Accra.</p>
+        <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section" id="products">
+        <div class="section-title">
+            <h2>Our Bestsellers</h2>
+            <p class="section-subtitle">Premium fashion and accessories handpicked just for you</p>
+        </div>
+        <div class="products-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="section-container" id="about">
+        <h2 class="section-title">The Ghanaian Guarantee</h2>
+        <div class="trust-section">
+            <div class="trust-block">
+                <div class="trust-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="trust-title">Fast Delivery</div>
+                <div class="trust-text">
+                    <strong>Same-day delivery:</strong> Accra & Tema<br>
+                    <strong>24–48 hours:</strong> Kumasi, Takoradi, Tamale<br>
+                    <strong>3–5 days:</strong> Other regions
+                </div>
+            </div>
+
+            <div class="trust-block">
+                <div class="trust-icon">
+                    <i class="fas fa-mobile-screen"></i>
+                </div>
+                <div class="trust-title">Multiple Payment Methods</div>
+                <div class="trust-text">
+                    💳 <strong>MTN Mobile Money</strong><br>
+                    💳 <strong>Telecel Cash</strong><br>
+                    💳 <strong>AT Money</strong><br>
+                    ✅ <strong>Pay on Delivery (Accra)</strong>
+                </div>
+            </div>
+
+            <div class="trust-block">
+                <div class="trust-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="trust-title">Physical Location</div>
+                <div class="trust-text">
+                    <strong>Visit Our Shop:</strong><br>
+                    Opposite Shell Station<br>
+                    East Legon, Accra<br>
+                    <strong>Phone:</strong> +233 55 123 4567
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    "The quality is amazing! Delivered faster than I expected. Highly recommend!"
+                </div>
+                <div class="testimonial-author">Ama</div>
+                <div class="testimonial-city">Accra</div>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    "Great customer service. I ordered on Friday and received Saturday morning. Best!"
+                </div>
+                <div class="testimonial-author">Kofi</div>
+                <div class="testimonial-city">Tema</div>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    "Finally a shop I can trust with my money. The product matches the pictures!"
+                </div>
+                <div class="testimonial-author">Akosua</div>
+                <div class="testimonial-city">Kasoa</div>
+                <div class="testimonial-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Customer Photos Gallery -->
+    <section class="section-container">
+        <h2 class="section-title">Real Photos from Our Customers</h2>
+        <p class="section-subtitle">No filters. Just real people enjoying genuine products.</p>
+        <div class="gallery-grid">
+            <div class="gallery-image"><i class="fas fa-camera"></i></div>
+            <div class="gallery-image"><i class="fas fa-image"></i></div>
+            <div class="gallery-image"><i class="fas fa-photo-film"></i></div>
+            <div class="gallery-image"><i class="fas fa-camera"></i></div>
+            <div class="gallery-image"><i class="fas fa-image"></i></div>
+            <div class="gallery-image"><i class="fas fa-photo-film"></i></div>
+        </div>
+    </section>
+
+    <!-- Order Process -->
+    <section class="order-process">
+        <h2 class="section-title">How It Works</h2>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-title">Place Order</div>
+                <div class="step-description">Add items to cart or order via WhatsApp</div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-title">We Confirm</div>
+                <div class="step-description">We call or WhatsApp you to confirm details</div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-title">Fast Delivery</div>
+                <div class="step-description">Item delivered to your location 🚚</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Checkout Section -->
+    <section class="section-container" id="contact">
+        <h2 class="section-title">Ready to Order?</h2>
+        <div style="text-align: center;">
+            <button class="btn-primary" onclick="openCheckoutModal()" style="padding: 14px 40px; font-size: 1rem;">
+                <i class="fas fa-credit-card"></i> Complete Your Order
+            </button>
+        </div>
+    </section>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>My Wishlist</h3>
+                <button class="modal-close" onclick="closeWishlistModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="wishlistContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Order</h3>
+                <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h4>Cart Items</h4>
+                    <div id="cartList"></div>
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span id="cartTotal">₵ 0.00</span>
+                    </div>
+                </div>
+
+                <form id="checkoutForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" id="fullName" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="+233 55 123 4567" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Region *</label>
+                        <select id="region" class="form-select" required onchange="updateCities()">
+                            <option value="">Select Region</option>
+                            <option value="Greater Accra">Greater Accra</option>
+                            <option value="Ashanti">Ashanti</option>
+                            <option value="Western">Western</option>
+                            <option value="Eastern">Eastern</option>
+                            <option value="Northern">Northern</option>
+                            <option value="Central">Central</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">City *</label>
+                        <select id="city" class="form-select" required>
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Digital Address / Landmark *</label>
+                        <input type="text" id="address" class="form-input" placeholder="e.g., Opposite Shell Station" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method *</label>
+                        <div class="payment-toggle">
+                            <div class="payment-option active" onclick="selectPayment(this, 'mobile-money')">
+                                <i class="fas fa-mobile"></i><br> Mobile Money
+                            </div>
+                            <div class="payment-option" onclick="selectPayment(this, 'pod')">
+                                <i class="fas fa-hand-holding-usd"></i><br> Pay on Delivery
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedPayment" value="mobile-money">
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fab fa-whatsapp"></i> Send Order to WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Leave a Review</h3>
+                <button class="modal-close" onclick="closeReviewModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong id="reviewProductName"></strong></p>
+
+                <div class="form-group">
+                    <label class="form-label">Rating (1-5) *</label>
+                    <select id="reviewRating" class="form-select" required>
+                        <option value="">Select rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Review *</label>
+                    <textarea id="reviewComment" class="form-textarea" placeholder="Share your experience..." required></textarea>
+                </div>
+
+                <button id="submitReview" class="btn btn-primary" style="width: 100%;">
+                    Submit Review
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Action Bar (Mobile Only) -->
+    <div class="sticky-action-bar" id="stickyBar">
+        <button class="action-btn" onclick="window.location.href='tel:+233551234567'">
+            <i class="fas fa-phone"></i> Call
+        </button>
+        <button class="action-btn" onclick="openWhatsAppChat()">
+            <i class="fab fa-whatsapp"></i> Chat
+        </button>
+        <button class="action-btn" onclick="openCheckoutModal()" style="position: relative;">
+            <i class="fas fa-shopping-cart"></i> <span id="cartCount" data-cart-count="true">0</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-bag-shopping"></i> Ohemaa Styles</h4>
+                <p>Premium fashion and accessories for the modern Ghanaian.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#products">Shop Now</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+                <a href="#" onclick="openWishlist()">Wishlist</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><strong>Phone:</strong> +233 55 123 4567<br>
+                <strong>Email:</strong> hello@oheemaastyles.com<br>
+                <strong>Location:</strong> East Legon, Accra</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Delivery Zones</h4>
+                <p><strong>🚚 Same-day:</strong> Accra & Tema<br>
+                <strong>📦 1-2 days:</strong> Kumasi, Takoradi<br>
+                <strong>🌍 3-5 days:</strong> All Ghana</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+                <a href="https://instagram.com" class="social-link" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://tiktok.com" class="social-link" target="_blank" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://facebook.com" class="social-link" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="tel:+233551234567" class="social-link" title="Call Us">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ohemaa Styles. All rights reserved. | Serving Ghana since 2021.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
