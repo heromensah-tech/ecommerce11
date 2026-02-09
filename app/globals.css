@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #f8fafc 0%, #eef2ff 40%, #ffffff 100%);
+  color: #0f172a;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(236, 72, 153, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.35), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(99, 102, 241, 0.35), transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.28), transparent 60%);
+}
